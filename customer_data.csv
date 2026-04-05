@@ -1,0 +1,20 @@
+text,intent
+Hi there,greeting
+Hello,greeting
+Good morning,greeting
+Hey I need help,greeting
+Where is my order?,order_status
+Track my package,order_status
+When will my order arrive?,order_status
+I haven't received my order yet,order_status
+Tell me about the iPhone,product_info
+What are the specs of wireless headphones?,product_info
+How much does the laptop cost?,product_info
+This product is broken,complaint
+I'm very unhappy,complaint
+The item arrived damaged,complaint
+I want a refund,refund_request
+Please process my return,refund_request
+I need my money back,refund_request
+"Thank you, goodbye",farewell
+"That's all, thanks",farewell

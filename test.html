@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; }
+        input { width: 500px; padding: 12px; font-size: 16px; }
+        button { padding: 12px 25px; font-size: 16px; }
+        #response { margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; min-height: 100px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2>AI Customer Service Chatbot Tester</h2>
+    
+    <input type="text" id="query" placeholder="Type your question here (e.g. Where is my order?)" />
+    <button onclick="sendQuery()">Send Message</button>
+    
+    <div id="response"></div>
+
+    <script>
+        async function sendQuery() {
+            const queryInput = document.getElementById("query");
+            const resDiv = document.getElementById("response");
+            const query = queryInput.value.trim();
+
+            if (!query) {
+                resDiv.innerHTML = `<p class="error">Please type a question!</p>`;
+                return;
+            }
+
+            resDiv.innerHTML = `<p>Loading... Please wait</p>`;
+
+            try {
+                const response = await fetch("http://localhost:5000/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ "query": query })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resDiv.innerHTML = `
+                        <strong>Intent:</strong> ${data.intent}<br>
+                        <strong>Confidence:</strong> ${data.confidence}<br><br>
+                        <strong>Bot Response:</strong> ${data.response}
+                    `;
+                } else {
+                    resDiv.innerHTML = `<p class="error">Error: ${data.error || 'Unknown error'}</p>`;
+                }
+            } catch (err) {
+                resDiv.innerHTML = `<p class="error">Failed to connect to server.<br><br>
+                Make sure app.py is running and try again.</p>`;
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>
